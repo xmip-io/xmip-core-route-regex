@@ -53,6 +53,10 @@ impl Source for RegexSource {
             pattern: Pattern::parse(pattern).map_err(|refused| refused.message)?,
         }))
     }
+
+    fn holds_whole(&self) -> Option<&'static str> {
+        None
+    }
 }
 
 /// A pattern compiled, and the context value it reads.
